@@ -1,0 +1,37 @@
+Detailed elaboration per section of planet_parameter_inference.py.
+
+lines 33 - 50: Section 1: imports
+
+lines 52 - 164: Section 2: The parameter values used for the run.
+	Specifically, there is the distiction between
+	Lines 55 - 70: Planet parameters as derived by the spectra
+	Line 71: Figure resolution for all plots
+	Line 72: Name of the interpolation grid file.
+		Note: the calculation of the interpolation grid takes up significant time (around 45 mins with 10 points for R, Fe/Mg, Si/Mg). If we have 2 targets with very similar planet parameters, it is advised to keep that interpolation grid instead of calculating a new one.
+	Lines 74 - 76: setup of planet dictionary
+	Lines 78 - 104: ExoPlex parameters, as far as I know can remain fixed for the duration of this study
+	Lines 106 - 113: Interpolatin grid parameters, values to be verified
+
+Lines 128 - 165: Section 3: Setup of a txt file that saves the outputs of this code
+
+Lines 167 - 216: Section 4: The definitions to run ExoPlex
+	
+Lines 220 - 234: Section 5: The definition of the interpolation grid
+	Needed for the Bayesian inference as ExoPlex results directly cannot be used.
+	Those results are fixed (invariant), and in order to perform bayesian inference, we need to be able to sample over the R, Fe/Mg, Si/Mg domain
+	This function creates a 3D grid for M and CMF, with the 3 dimensions being R, Fe/Mg, Si/Mg
+
+Lines 236 - 290: Section 6: Build the interpolation grid using Scipy
+	with current params, takes around 45mins
+
+lines 291 - 500: Section 7: main loop
+	Containing
+	Lines 292 - 320: setup for the log file
+	Lines 322 - 360: Bayesian inference
+	Lines 362 - 422: Diagnostics
+			Summary, trace plot, posterior means, posterior pile up at the grid edge (if the case, possibly redefine grid), 
+			comparison of posterior distribution to prior predictive distribution, corner plot with joint posterior diagnostic
+	Line 425 - 466: Rerun of ExoPlex, but now with the input parameters taken as the posterior means
+			goal: determine interpolation error + most probable planet structure
+	Line 468 - 484 : Median results of the ExoPlex rerun. This is to be taken as the planetary parameters
+	
